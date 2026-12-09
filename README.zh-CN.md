@@ -1,29 +1,29 @@
-# 织网引擎
+**织网引擎**让客户端运行用户自制的工具，并通过类型化端口把工具连成工作流。
 
-[English](README.md) · **简体中文**
+[English](README.md) · **简体中文** · [MIT 许可证](LICENSE)
 
-织网是一款可嵌入客户端的引擎，让客户端运行用户自制的工具，并将它们组合成工作流。工具可以独立打开，也可以通过类型化端口把结果传给其他工具。Unreal Engine 是首个宿主集成目标，C++ 核心库面向 Windows、macOS 和 Linux 设计。
+## 技术栈
 
-## 可以用织网做什么
+![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?style=flat-square&logo=cplusplus&logoColor=white)
+![CMake 3.20+](https://img.shields.io/badge/CMake-3.20%2B-064F8C?style=flat-square&logo=cmake&logoColor=white)
+![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![Unreal Engine 5.8](https://img.shields.io/badge/Unreal_Engine-5.8-263248?style=flat-square&logo=unrealengine&logoColor=white)
 
-- **工具作者**使用自己的代码、界面和构建工具，声明工具的入口以及可接收和发送的数据。
-- **客户端开发者**将织网嵌入自己的应用，决定向用户提供哪些工具、视图和原生能力。
-- **用户**既可以独立使用一个工具，也可以把多个工具连起来。例如，将字符计数器的整数结果送到宿主的原生状态面板。
+## 正在做的事
 
-## 织网如何工作
+- **网页工具优先。** 在 Unreal Engine 里打开本地网页工具，把输出交给宿主。Win64 参考宿主已通过字符计数器验证这条链路。
+- **社区发布。** 将公共 HTTPS 网站和带版本的静态网页接入社区展板，正在进行产品联调。
+- **首版目标。** 串联两个工具，并在重启客户端后恢复工作流。
 
-织网核心把工具注册为带有命名输入输出的能力，校验端口类型，并在已连接的端口之间投递数据。适配器负责启动工具并展示界面。宿主管理会话、输入焦点和原生能力授权。
+核心库和宿主原型仍在开发，待公开发布。
 
-## 项目进度
+## 代表模块
 
-项目处于早期开发阶段。开发中已有 C++ 静态库、本地网页工具启动器和独立 UE 参考宿主。Win64 实测已确认字符计数器的整数事件能抵达原生宿主。这些原型尚未纳入公开默认分支。
+- **Weaver Core** 校验端口类型，在已连接的工具间投递数据。
+- **WeaverHost** 是独立的 Unreal Engine 参考宿主，用于展示工具并接收用户操作。
+- **网页工具启动器**提供本地网页入口，让宿主接收项目声明的输出。
+- **静态发布器**为社区展板生成不可变的 HTTPS 网页版本。
 
-首个产品验收点是在客户端内连接两个用户工具，观察数据流转，并在重启后恢复已保存的工作流。
+## 联系
 
-## 文档与贡献
-
-构建步骤、SDK 用法和示例见[织网 Wiki · 中文](https://github.com/uwindmagic/Weaver/wiki/Home%E2%80%90zh%E2%80%90CN)。反馈问题可使用 [GitHub Issues](https://github.com/uwindmagic/Weaver/issues)，提议改动可提交 [Pull Request](https://github.com/uwindmagic/Weaver/pulls)。
-
-## 许可证
-
-织网采用 [MIT 许可证](LICENSE)。具有单独许可声明的资产或样例沿用各自条款。
+[GitHub Issues](https://github.com/uwindmagic/Weaver/issues) · [提交 PR](https://github.com/uwindmagic/Weaver/pulls) · [中文文档](https://github.com/uwindmagic/Weaver/wiki/Home%E2%80%90zh%E2%80%90CN)

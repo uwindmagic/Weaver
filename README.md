@@ -1,29 +1,29 @@
-# Weaver Engine
+**Weaver** embeds user-built tools in client applications and connects them through typed ports.
 
-**English** · [简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md) · [MIT License](LICENSE)
 
-Weaver is an embeddable engine that lets client applications run user-built tools and connect them into workflows. A tool can open on its own, or its outputs can feed other tools through typed ports. Unreal Engine is the first host integration target, and the C++ core is designed for Windows, macOS, and Linux.
+## Technology
 
-## What you can build
+![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?style=flat-square&logo=cplusplus&logoColor=white)
+![CMake 3.20+](https://img.shields.io/badge/CMake-3.20%2B-064F8C?style=flat-square&logo=cmake&logoColor=white)
+![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![Unreal Engine 5.8](https://img.shields.io/badge/Unreal_Engine-5.8-263248?style=flat-square&logo=unrealengine&logoColor=white)
 
-- **Tool authors** bring their own code, interface, and build tools. A tool specifies an entry point and declares the data it can receive or send.
-- **Client developers** embed Weaver and choose which tools, views, and native capabilities their client exposes.
-- **Users** open tools individually or connect them into a workflow. For example, a character counter can send an integer to a native status panel in the host.
+## In progress
 
-## How it works
+- **Web tools first.** Run a local web tool in Unreal Engine and route its output to the host. The Win64 reference host has verified this with a character counter.
+- **Community publishing.** Connect public HTTPS sites and versioned static releases to community boards. Product integration is in progress.
+- **First milestone.** Run two connected tools and restore their workflow after restart.
 
-Weaver Core registers tools as capabilities with named inputs and outputs, checks their types, and routes values between connected ports. Tool adapters handle startup and present the tool's interface. The host owns sessions, input focus, and access to native capabilities.
+The core and host prototypes are still in development ahead of their public release.
 
-## Project status
+## Project highlights
 
-The project is in early development. A C++ static library, a local web-tool runner, and an independent UE reference host are available in development. Win64 testing confirmed the character counter's integer event reached the native host. These prototypes have yet to reach the public default branch.
+- **Weaver Core** checks port types and routes values between connected tools.
+- **WeaverHost** is a standalone Unreal Engine reference host for displaying and interacting with tools.
+- **Web tool runner** serves a local project and exposes its declared outputs to the host.
+- **Static publisher** creates immutable HTTPS releases for community boards.
 
-The first product milestone is to connect two user-created tools, observe data flowing between them in the client, and restore the saved workflow after restart.
+## Contact
 
-## Documentation and contributions
-
-Build instructions, SDK usage, and examples live in the [Weaver Wiki](https://github.com/uwindmagic/Weaver/wiki). To report a problem or propose a change, use [GitHub Issues](https://github.com/uwindmagic/Weaver/issues) or open a [pull request](https://github.com/uwindmagic/Weaver/pulls).
-
-## License
-
-Weaver is licensed under the [MIT License](LICENSE). Assets or examples with their own notices retain their stated terms.
+[GitHub Issues](https://github.com/uwindmagic/Weaver/issues) · [Pull requests](https://github.com/uwindmagic/Weaver/pulls) · [Documentation](https://github.com/uwindmagic/Weaver/wiki)
