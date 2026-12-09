@@ -22,7 +22,7 @@
 
 ## 文档与贡献
 
-构建步骤、SDK 用法和示例见[织网 Wiki · 中文](https://github.com/uwindmagic/Weaver/wiki/Home#中文)。反馈问题可使用 [GitHub Issues](https://github.com/uwindmagic/Weaver/issues)，提议改动可提交 [Pull Request](https://github.com/uwindmagic/Weaver/pulls)。
+构建步骤、SDK 用法和示例见[织网 Wiki · 中文](https://github.com/uwindmagic/Weaver/wiki/Home%E2%80%90zh%E2%80%90CN)。反馈问题可使用 [GitHub Issues](https://github.com/uwindmagic/Weaver/issues)，提议改动可提交 [Pull Request](https://github.com/uwindmagic/Weaver/pulls)。
 
 ## 许可证
 
