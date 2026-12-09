@@ -1,30 +1,29 @@
-# 织网引擎（Weaver）
+**Weaver** embeds user-built tools in client applications and connects them through typed ports.
 
-织网引擎是一个以 Unreal Engine（UE）客户端为宿主的个人能力运行平台。你可以导入自己做的工具、程序、流程和资源，单独使用，也可以把它们组织成一套能协作运行、保存和迁移的工作系统。
+**English** · [简体中文](README.zh-CN.md) · [MIT License](LICENSE)
 
-**项目状态**　仓库已初始化，首版原型待开发。
+## Technology
 
-## 什么是「网」
+![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?style=flat-square&logo=cplusplus&logoColor=white)
+![CMake 3.20+](https://img.shields.io/badge/CMake-3.20%2B-064F8C?style=flat-square&logo=cmake&logoColor=white)
+![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+![Unreal Engine 5.8](https://img.shields.io/badge/Unreal_Engine-5.8-263248?style=flat-square&logo=unrealengine&logoColor=white)
 
-「网」指用户自建产物组成的能力集，包括所用单元、各自版本，以及单元之间的数据流转和调用关系。能力集可以在后台运行，也可以通过界面查看和调整。可视化连线是编辑协作关系的一种方式。
+## In progress
 
-例如，你可以把自己做的提示词输入、模型生成、预览和导出工具保存为「角色工坊」。启动后，输入交给生成器，产出的模型出现在 UE 展台，确认后交给导出工具。再次打开工坊时，引擎按保存的版本和协作关系恢复这套组合。
+- **Web tools first.** Run a local web tool in Unreal Engine and route its output to the host. The Win64 reference host has verified this with a character counter.
+- **Community publishing.** Connect public HTTPS sites and versioned static releases to community boards. Product integration is in progress.
+- **First milestone.** Run two connected tools and restore their workflow after restart.
 
-## 用户与引擎各自负责什么
+The core and host prototypes are still in development ahead of their public release.
 
-- **用户负责产物。** 用户选择语言和工具，在本地开发、测试、打包和管理版本，并决定哪些能力放进同一个集合。源码、构建流程和产出由用户掌握。
-- **交付契约负责互通。** 每个能力单元声明自己的身份、版本、输入输出、可调用能力，以及适用的运行或呈现方式。引擎通过契约识别和接入产物。
-- **引擎负责承载。** 引擎登记和检索产物，按需启动和停止单元，在授权范围内转发数据与调用，并通过 UE 窗口、虚拟屏幕或三维场景呈现结果。能力集快照用于保存版本、协作关系和布局。
+## Project highlights
 
-用户可以手动配置协作关系。规划中的自然语言助手会在用户已有的能力中检索和匹配，辅助组装与调度。
+- **Weaver Core** checks port types and routes values between connected tools.
+- **WeaverHost** is a standalone Unreal Engine reference host for displaying and interacting with tools.
+- **Web tool runner** serves a local project and exposes its declared outputs to the host.
+- **Static publisher** creates immutable HTTPS releases for community boards.
 
-## 首版验收目标
+## Contact
 
-1. 导入两个用户提供的能力单元。一个接收文本输入，另一个展示文本结果。
-2. 创建能力集，设置两个单元之间的数据流转关系。
-3. 运行能力集，在 UE 中看到输入传到展示单元后的结果。
-4. 保存能力集，重新打开后再次跑通相同流程。
-
-## 开源许可
-
-项目计划以开源方式发布，许可证待确定。
+[GitHub Issues](https://github.com/uwindmagic/Weaver/issues) · [Pull requests](https://github.com/uwindmagic/Weaver/pulls) · [Documentation](https://github.com/uwindmagic/Weaver/wiki)
