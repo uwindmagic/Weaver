@@ -2,26 +2,27 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-Weaver is an embeddable runtime for connecting user-built tools, applications, and resources. A host can present each tool on its own or connect compatible inputs and outputs into a reusable workflow. Unreal Engine is the first host integration target. Windows, macOS, and Linux are design targets for the core library.
+Weaver is an embeddable engine that lets client applications run user-built tools and connect them into workflows. A tool can open on its own, or its outputs can feed other tools through typed ports. Unreal Engine is the first host integration target, and the C++ core is designed for Windows, macOS, and Linux.
 
-## Start here
+## What you can build
 
-| What you want to do | Where to start |
-| --- | --- |
-| Understand the runtime and its terminology | [Weaver Wiki](https://github.com/uwindmagic/Weaver/wiki) |
-| Build a web tool or integrate the C++ SDK | [Wiki quick start](https://github.com/uwindmagic/Weaver/wiki/Home#quick-start) |
-| Report a problem or propose a change | [GitHub Issues](https://github.com/uwindmagic/Weaver/issues) · [Pull requests](https://github.com/uwindmagic/Weaver/pulls) |
+- **Tool authors** bring their own code, interface, and build tools. A tool specifies an entry point and declares the data it can receive or send.
+- **Client developers** embed Weaver and choose which tools, views, and native capabilities their client exposes.
+- **Users** open tools individually or connect them into a workflow. For example, a character counter can send an integer to a native status panel in the host.
 
-## How it fits together
+## How it works
 
-- **Tools** contain the application logic and use the author's choice of language and build system.
-- **Contracts** describe how to open tools, what inputs and outputs they provide, and which permissions they need.
-- **Hosts** register capabilities, manage their lifecycle, and route values between compatible ports.
-- **Workflows** are collections of tools and their connections. Saving and restoring a workflow across sessions is a first-release goal.
+Weaver Core registers tools as capabilities with named inputs and outputs, checks their types, and routes values between connected ports. Tool adapters handle startup and present the tool's interface. The host owns sessions, input focus, and access to native capabilities.
 
 ## Project status
 
-The public repository is in early development. Local development has produced a C++ core library, a static web authoring workflow, and a reference UE host. These prototypes have yet to reach the public default branch. The first product milestone is to connect two user-created tools, observe data flowing between them in the host, and restore the saved workflow on restart.
+The project is in early development. A C++ static library, a local web-tool runner, and an independent UE reference host are available in development. Win64 testing confirmed the character counter's integer event reached the native host. These prototypes have yet to reach the public default branch.
+
+The first product milestone is to connect two user-created tools, observe data flowing between them in the client, and restore the saved workflow after restart.
+
+## Documentation and contributions
+
+Build instructions, SDK usage, and examples live in the [Weaver Wiki](https://github.com/uwindmagic/Weaver/wiki). To report a problem or propose a change, use [GitHub Issues](https://github.com/uwindmagic/Weaver/issues) or open a [pull request](https://github.com/uwindmagic/Weaver/pulls).
 
 ## License
 
